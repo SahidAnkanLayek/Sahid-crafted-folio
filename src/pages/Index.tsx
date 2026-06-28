@@ -1,33 +1,32 @@
+import React from 'react'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
-import Header from '@/components/portfolio/Header'
+import Navigation from '@/components/portfolio/Navigation'
 import Hero from '@/components/portfolio/Hero'
-import Skills from '@/components/portfolio/Skills'
-import Projects from '@/components/portfolio/Projects'
+import ProjectsShowcase from '@/components/portfolio/ProjectsShowcase'
+import Experience from '@/components/portfolio/Experience'
+import TechStack from '@/components/portfolio/TechStack'
 import Education from '@/components/portfolio/Education'
-import Mentorship from '@/components/portfolio/Mentorship'
-import Achievements from '@/components/portfolio/Achievements'
 import Contact from '@/components/portfolio/Contact'
 import Footer from '@/components/portfolio/Footer'
 
-const Index = () => {
-  const sectionIds = ['home', 'skills', 'projects', 'education', 'mentorship', 'achievements', 'contact']
+const Index: React.FC = () => {
+  const sectionIds = ['home', 'projects', 'experience', 'tech-stack', 'education', 'contact']
   const currentSection = useScrollSpy(sectionIds)
 
   return (
     <div className="min-h-screen bg-background">
-      <Header currentSection={currentSection} />
-      <main>
+      <Navigation currentSection={currentSection} />
+      <main className="pt-16">
         <Hero />
-        <Skills />
-        <Projects />
+        <ProjectsShowcase />
+        <Experience />
+        <TechStack />
         <Education />
-        <Mentorship />
-        <Achievements />
         <Contact />
       </main>
       <Footer />
     </div>
   )
-};
+}
 
-export default Index;
+export default Index
